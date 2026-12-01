@@ -208,7 +208,7 @@ static DEFINE_PER_CPU(struct teo_cpu, teo_cpus);
  * @cpu: Target CPU
  * @cpu_data: Governor CPU data for the target CPU
  */
-#if 0 /* sched_cpu_util() absent on 5.10: util-awareness disabled */
+#if 0 /* sched_cpu_util() absent on 5.10 */
 static bool teo_cpu_is_utilized(int cpu, struct teo_cpu *cpu_data)
 {
 	unsigned long max = arch_scale_cpu_capacity(cpu);
