@@ -189,6 +189,33 @@ config LOCALVERSION_AUTO
 
 	  which is done within the script "scripts/setlocalversion".)
 
+config UNAME_SPOOF
+	bool "Spoof uname release/version for targeted processes"
+	default n
+	help
+	  Enables per-process uname() spoofing with a configurable target list.
+	  Targeted processes receive the configured release/version strings
+	  instead of the real ones. Runtime configurable via sysfs at
+	  /sys/kernel/uname_spoof/.
+
+config UNAME_SPOOF_RELEASE
+	string "Spoofed kernel release string (uname -r)"
+	depends on UNAME_SPOOF
+	default ""
+	help
+	  Release string returned to targeted processes. Leave empty to keep
+	  the real one. Can be changed at runtime via
+	  /sys/kernel/uname_spoof/release.
+
+config UNAME_SPOOF_VERSION
+	string "Spoofed kernel version string (uname -v)"
+	depends on UNAME_SPOOF
+	default ""
+	help
+	  Full version string (includes build timestamp) returned to targeted
+	  processes. Leave empty to keep the real one. Can be changed at
+	  runtime via /sys/kernel/uname_spoof/version.
+
 config BUILD_SALT
 	string "Build ID Salt"
 	default ""

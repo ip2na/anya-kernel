@@ -1,8 +1,8 @@
 CONFIG_LOCALVERSION="-AnyaKernel"
 # CONFIG_LOCALVERSION_AUTO is not set
-CONFIG_UNAME_OVERRIDE=y
-CONFIG_UNAME_OVERRIDE_TARGET="com.google.android.gms"
-CONFIG_UNAME_OVERRIDE_STRING="5.10.198-android12-9-00085-g226a9632f13d-ab11136126"
+CONFIG_UNAME_SPOOF=y
+CONFIG_UNAME_SPOOF_RELEASE="5.10.198-android12-9-00085-g226a9632f13d-ab11136126"
+CONFIG_UNAME_SPOOF_VERSION="#1 SMP PREEMPT Wed Nov 22 14:16:37 UTC 2023"
 CONFIG_AUDIT=y
 CONFIG_NO_HZ=y
 CONFIG_HIGH_RES_TIMERS=y
@@ -72,7 +72,7 @@ CONFIG_SETEND_EMULATION=y
 CONFIG_RANDOMIZE_BASE=y
 # CONFIG_RANDOMIZE_MODULE_REGION_FULL is not set
 # CONFIG_STACKPROTECTOR_PER_TASK is not set
-CONFIG_CMDLINE="stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure cgroup.memory=nokmem cpuidle.governor=nap"
+CONFIG_CMDLINE="stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure cgroup.memory=nokmem cpuidle.governor=teo"
 CONFIG_CMDLINE_EXTEND=y
 # CONFIG_DMI is not set
 # CONFIG_IDLE_INJECT is not set

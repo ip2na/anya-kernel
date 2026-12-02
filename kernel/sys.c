@@ -77,6 +77,7 @@
 #include "uid16.h"
 
 #include <trace/hooks/sys.h>
+#include <linux/uname_spoof.h>
 
 #ifndef SET_UNALIGN_CTL
 # define SET_UNALIGN_CTL(a, b)	(-EINVAL)
@@ -1288,6 +1289,10 @@ SYSCALL_DEFINE1(newuname, struct new_utsname __user *, name)
 		return -EFAULT;
 	if (override_architecture(name))
 		return -EFAULT;
+#ifdef CONFIG_UNAME_SPOOF
+	if (uname_spoof_apply(name->release, name->version))
+		return -EFAULT;
+#endif
 	return 0;
 }
 
@@ -1312,6 +1317,10 @@ SYSCALL_DEFINE1(uname, struct old_utsname __user *, name)
 		return -EFAULT;
 	if (override_architecture(name))
 		return -EFAULT;
+#ifdef CONFIG_UNAME_SPOOF
+	if (uname_spoof_apply(name->release, name->version))
+		return -EFAULT;
+#endif
 	return 0;
 }
 
