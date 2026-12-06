@@ -220,6 +220,18 @@ config CPU_FREQ_GOV_SCHEDUTIL
 
 	  If in doubt, say N.
 
+config CPU_FREQ_GOV_REFLEX
+	bool "'reflex' cpufreq policy governor"
+	depends on CPU_FREQ && SMP
+	select CPU_FREQ_GOV_ATTR_SET
+	select IRQ_WORK
+	help
+	  schedutil plus a measured fast path for rising load
+	  (Masahito Suzuki's reflex, backported to 5.10). Built-in only,
+	  selectable at runtime, never the default governor.
+
+	  If in doubt, say N.
+
 comment "CPU frequency scaling drivers"
 
 config CPU_FREQ_GOV_SCHEDHORIZON
