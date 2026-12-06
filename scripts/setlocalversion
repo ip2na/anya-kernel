@@ -64,6 +64,11 @@ scm_version()
 	# Check for git and a git repo.
 	if head=$(git rev-parse --verify HEAD 2>/dev/null); then
 
+		if test "$CONFIG_LOCALVERSION_SHA" = "y"; then
+			printf '/%.8s' "$head"
+			return
+		fi
+
 		if [ -n "$android_release" ] && [ -n "$kmi_generation" ]; then
 			printf '%s' "-$android_release-$kmi_generation"
 		elif [ -n "$android_release" ]; then
@@ -175,19 +180,19 @@ collect_files()
 	echo "$res"
 }
 
+if test -e include/config/auto.conf; then
+	. include/config/auto.conf
+elif ! $scm_only; then
+	echo "Error: kernelrelease not valid - run 'make prepare' to update it" >&2
+	exit 1
+fi
+
 if $scm_only; then
 	if test ! -e .scmversion; then
 		res=$(scm_version)
 		echo "$res" >.scmversion
 	fi
 	exit
-fi
-
-if test -e include/config/auto.conf; then
-	. include/config/auto.conf
-else
-	echo "Error: kernelrelease not valid - run 'make prepare' to update it" >&2
-	exit 1
 fi
 
 # localversion* files in the build and source directory
