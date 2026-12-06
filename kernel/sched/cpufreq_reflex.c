@@ -610,7 +610,8 @@ ATTRIBUTE_GROUPS(rfx);
 
 static void rfx_tunables_free(struct kobject *kobj)
 {
-	struct gov_attr_set *attr_set = to_gov_attr_set(kobj);
+	struct gov_attr_set *attr_set =
+		container_of(kobj, struct gov_attr_set, kobj);
 
 	kfree(to_rfx_tunables(attr_set));
 }
