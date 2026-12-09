@@ -216,6 +216,17 @@ config UNAME_SPOOF_VERSION
 	  processes. Leave empty to keep the real one. Can be changed at
 	  runtime via /sys/kernel/uname_spoof/version.
 
+config LOCALVERSION_SHA
+	bool "Append only a short Git revision to the local version"
+	depends on LOCALVERSION_AUTO
+	help
+	  Append a slash followed by the first eight hexadecimal characters
+	  of the current Git revision, without the branch name, Android
+	  release, KMI generation, or commit count. For example, a local
+	  version of -ElationKernel becomes -ElationKernel/01234567.
+	  A saved .scmversion is still used when present. Without Git or a
+	  saved SCM version, no revision suffix is added.
+
 config BUILD_SALT
 	string "Build ID Salt"
 	default ""
