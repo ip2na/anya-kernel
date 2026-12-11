@@ -851,12 +851,14 @@ endif
 ifeq ($(call cc-option-yn, -mllvm -regalloc-enable-advisor=release),y)
 KBUILD_CFLAGS += -mllvm -regalloc-enable-advisor=release
 KBUILD_LDFLAGS += -mllvm -regalloc-enable-advisor=release
+$(info MLGO: regalloc advisor enabled)
 endif
 
 # MLGO optimization for inliner
 ifeq ($(call cc-option-yn, -mllvm -enable-ml-inliner=release),y)
 KBUILD_CFLAGS += -mllvm -enable-ml-inliner=release
 KBUILD_LDFLAGS += -mllvm -enable-ml-inliner=release
+$(info MLGO: ML inliner enabled)
 endif
 endif
 
