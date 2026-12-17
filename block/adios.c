@@ -227,6 +227,12 @@ union adios_in_flight_rqs {
 };
 
 // Adios scheduler data
+struct dl_group {
+	struct rb_node node;
+	struct list_head rqs;
+	u64 deadline;
+} __attribute__((aligned(64)));
+
 struct adios_data {
 	spinlock_t pq_lock;
 	struct list_head prio_queue[2];
@@ -276,16 +282,12 @@ struct adios_data {
 	struct kmem_cache *rq_data_cache;
 	mempool_t *rq_data_pool;
 	struct kmem_cache *dl_group_pool;
+	struct dl_group reserve_dlg[2];
 
 	struct request_queue *queue;
 };
 
 // List of requests with the same deadline in the deadline-sorted tree
-struct dl_group {
-	struct rb_node node;
-	struct list_head rqs;
-	u64 deadline;
-} __attribute__((aligned(64)));
 
 // Structure to hold scheduler-specific data for each request
 struct adios_rq_data {
@@ -758,8 +760,13 @@ static void add_to_dl_tree(
 	dlg = rb_entry_safe(parent, struct dl_group, node);
 	if (!dlg || dlg->deadline != deadline) {
 		dlg = kmem_cache_zalloc(ad->dl_group_pool, GFP_ATOMIC);
-		if (!dlg)
-			return;
+		if (!dlg) {
+			if (parent) {
+				dlg = rb_entry(parent, struct dl_group, node);
+				goto found;
+			}
+			dlg = &ad->reserve_dlg[dl_idx];
+		}
 		dlg->deadline = deadline;
 		INIT_LIST_HEAD(&dlg->rqs);
 		rb_link_node(&dlg->node, parent, link);
@@ -783,7 +790,8 @@ static void del_from_dl_tree(
 	list_del_init(&rd->dl_node);
 	if (list_empty(&dlg->rqs)) {
 		rb_erase_cached(&dlg->node, root);
-		kmem_cache_free(ad->dl_group_pool, dlg);
+		if (dlg != &ad->reserve_dlg[dl_idx])
+			kmem_cache_free(ad->dl_group_pool, dlg);
 	}
 	rd->dl_group = NULL;
 
